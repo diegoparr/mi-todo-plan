@@ -41,6 +41,15 @@ Esa revisión documentada es la evidencia de criterio para el portafolio y las e
 - Curso de ByteByteGo (capítulos en texto): https://bytebytego.com/courses/system-design-interview
 - PDF gratuito de 158 páginas de ByteByteGo: https://newsletter.bytebytego.com/subscribe-stop-freezing
 
+### Libros de la carpeta compartida
+
+Úsalos como apoyo selectivo, no como una lista adicional que haya que terminar. Dedica a estas lecturas parte de las 1,5 h diarias de teoría y laboratorio; prioriza los pasajes indicados en cada semana y deja el resto para después del plan.
+
+- **Diseño de sistemas y datos:** *Designing Data-Intensive Applications* (DDIA), *Building Microservices* y el PDF cuyo nombre empieza por `System_Design_on_AWS_Bu...`.
+- **Diseño de software:** *Clean Architecture* (usa la edición en español o la inglesa, no hace falta leer ambas), *Head First Design Patterns*, *Learning Domain-Driven Design* y *The Pragmatic Programmer*.
+- **IA:** *AI Engineering: Building Applications with Foundation Models*.
+- **Para más adelante:** `CSAPP_2016`, `AlgebraLineal` y `CienciaDeDatos_1` a `CienciaDeDatos_5` no son necesarios para este sprint de ingeniería de software y aplicaciones con LLMs. Resérvalos para el bloque de sistemas y fundamentos de ML; los nombres de los archivos de ciencia de datos no muestran sus títulos o contenidos exactos. El *PMBOK Guide* en español es opcional si luego necesitas profundizar en gestión de proyectos, no un requisito técnico de estas ocho semanas.
+
 ### Simulacros
 
 - Pramp (hoy opera dentro de Exponent Practice): https://www.pramp.com. Varias reseñas hablan de 5 créditos gratis al mes; confírmalo al registrarte.
@@ -105,6 +114,7 @@ Según una reseña de sitios de práctica, para roles de backend las preguntas d
 
 - Algoritmos: Linked List y Trees (~12 problemas).
 - Teoría: Use The Index, Luke (https://use-the-index-luke.com/), capítulos sobre anatomía de un índice y la cláusula WHERE.
+- Lectura complementaria: *Designing Data-Intensive Applications*, capítulo sobre almacenamiento y recuperación (índices). Lee solo las secciones que ayuden a explicar tus mediciones de PostgreSQL.
 - Laboratorio A: sigue el tutorial https://www.freecodecamp.org/news/how-database-indexes-work-a-practical-guide-with-postgresql-examples/ con 500.000 filas. Compara Seq Scan, Index Scan e Index-Only Scan con EXPLAIN ANALYZE, y prueba índices compuestos y parciales. Apoyo: https://neon.com/postgresql/postgresql-tutorial/postgresql-explain
 - Laboratorio B: crea una tabla de embeddings (pueden ser sintéticos), busca con y sin índice usando pgvector (https://github.com/pgvector/pgvector) y mide latencia y calidad de resultados.
 - System design: estrategias de caché (cache-aside, write-through, LRU) en el Primer.
@@ -113,6 +123,7 @@ Según una reseña de sitios de práctica, para roles de backend las preguntas d
 
 - Algoritmos: Trees (continuación), Heap/Priority Queue y Tries (~12 problemas).
 - Teoría: documentación de PostgreSQL sobre aislamiento de transacciones: https://www.postgresql.org/docs/current/transaction-iso.html. Fíjate en que Postgres no sigue al pie de la letra la tabla ANSI.
+- Lectura complementaria: *Designing Data-Intensive Applications*, capítulo sobre transacciones. Relaciona sus ejemplos con las anomalías que reproduzcas en PostgreSQL.
 - Laboratorio (dos sesiones de psql abiertas a la vez):
   - Read Committed: reproduce una lectura no repetible.
   - Repeatable Read: observa qué anomalías evita Postgres y reproduce un write skew.
@@ -125,6 +136,7 @@ Según una reseña de sitios de práctica, para roles de backend las preguntas d
 
 - Algoritmos: Graphs (BFS/DFS) (~10 problemas).
 - Teoría: SOLID (Liskov, segregación de interfaces e inversión de dependencias con inyección); patrones de diseño más usados (Strategy, Factory, Observer, Adapter, Decorator) en https://refactoring.guru; tipos de test doubles (dummy, stub, mock y fake) y el artículo de Martin Fowler Mocks Aren't Stubs.
+- Lecturas complementarias: usa *Clean Architecture* (español o inglés, una sola edición) para los límites entre módulos y la regla de dependencias; consulta *Head First Design Patterns* para los patrones que apliques. De *Learning Domain-Driven Design*, toma solo el material sobre modelado del dominio y límites de contexto si tu módulo tiene reglas de negocio. *The Pragmatic Programmer* queda como lectura opcional, no como tarea diaria.
 - Laboratorio: refactoriza un módulo acoplado de uno de tus proyectos para que dependa de interfaces con inyección de dependencias, y escribe pruebas con stubs y mocks. Primero escribe un ADR con el diseño objetivo, deja que un agente haga el refactor y revísalo contra tu ADR anotando qué corregiste.
 - System design: balanceadores de carga, CDN y rate limiting.
 - SO y redes quedaron en el estudio a largo plazo (Bloque III), donde conservas su contenido completo.
@@ -133,6 +145,7 @@ Según una reseña de sitios de práctica, para roles de backend las preguntas d
 
 - Algoritmos: Backtracking y Advanced Graphs (~8 problemas) más 2 sesiones con temporizador.
 - Lecturas:
+  - *AI Engineering: Building Applications with Foundation Models*: secciones sobre evaluación y medición de sistemas con modelos fundacionales; úsalas junto con las lecturas web, sin intentar leer el libro completo esta semana.
   - Anthropic, criterios de éxito y evals: https://platform.claude.com/docs/en/test-and-evaluate/develop-tests
   - Hamel Husain, Your AI Product Needs Evals: https://hamel.dev/blog/posts/evals/ y su FAQ: https://hamel.dev/blog/posts/evals-faq/
   - Eugene Yan, Product Evals in Three Simple Steps: https://eugeneyan.com/writing/product-evals/
@@ -147,6 +160,7 @@ Según una reseña de sitios de práctica, para roles de backend las preguntas d
 
 - Algoritmos: 1-D DP e Intervals (~8 problemas) más 2 sesiones con temporizador.
 - Lecturas:
+  - *AI Engineering: Building Applications with Foundation Models*: secciones sobre agentes, como complemento a la documentación de MCP.
   - Sitio de MCP: https://modelcontextprotocol.io/
   - SDK de TypeScript: https://github.com/modelcontextprotocol/typescript-sdk
   - Quickstart de servidor (V2): https://ts.sdk.modelcontextprotocol.io/v2/documents/Documents.Server_Quickstart.html
@@ -163,6 +177,7 @@ Según una reseña de sitios de práctica, para roles de backend las preguntas d
 
 - Algoritmos: repaso con temporizador de lo que más fallaste. Nada nuevo.
 - Teoría: backoff exponencial con jitter, idempotencia, rate limiting (token bucket), circuit breaker, CAP (Primer y System Design 101).
+- Lecturas complementarias: de DDIA, revisa las secciones de replicación y particionamiento para el diseño distribuido. Usa el PDF `System_Design_on_AWS_Bu...` al decidir cómo desplegar en AWS; el nombre visible está truncado, así que confirma el título antes de buscar capítulos. De *Building Microservices*, consulta solo lo necesario para justificar si el capstone debe seguir como un servicio único o dividirse; no añadas microservicios por cumplir una lectura. *AI Engineering* puede servir de referencia para RAG y puesta en producción.
 - Capstone: un servicio NestJS con un endpoint de preguntas sobre RAG que incluya caché, rate limiting, reintentos con backoff y jitter hacia el proveedor del LLM, clave de idempotencia en los POST y un circuit breaker. Empaquétalo en Docker, despliégalo en AWS con la opción que ya manejes y automatiza el despliegue con CI/CD. Para más ideas de laboratorios de backend (acortador de URLs, load balancer, clon de Redis) revisa los Coding Challenges de John Crickett.
 - Entregable: diagrama de arquitectura más un documento de una página que justifique cada decisión. Va directo al portafolio.
 - Simulacros: tres completos esta semana (uno de algoritmos, uno de system design diseñando un servicio de RAG, uno de comportamiento).
@@ -175,5 +190,5 @@ Según una reseña de sitios de práctica, para roles de backend las preguntas d
 
 ## Se queda fuera (para el semestre)
 
-Sistemas operativos y redes (procesos, memoria virtual, TCP, TLS y Wireshark), observabilidad con OpenTelemetry y flame graphs, seguridad avanzada, y programación dinámica 2-D y avanzada.
+Sistemas operativos y redes (procesos, memoria virtual, TCP, TLS y Wireshark), observabilidad con OpenTelemetry y flame graphs, seguridad avanzada, y programación dinámica 2-D y avanzada. `CSAPP_2016` encaja mejor como lectura de ese bloque. Deja también para una etapa posterior *AlgebraLineal* y los cinco PDF `CienciaDeDatos_1` a `CienciaDeDatos_5`, si vas a profundizar en fundamentos de ML; primero confirma sus títulos y temarios. El *PMBOK Guide* queda como opcional de gestión, fuera del itinerario técnico.
 
