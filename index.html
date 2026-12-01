@@ -83,20 +83,81 @@
         <div class="weeks-list" id="weeksList"></div>
 
         <section class="resources" id="resources">
-          <div><span class="eyebrow accent">PARA PROFUNDIZAR</span><h2>Recursos recomendados</h2></div>
-          <div class="resource-grid">
-            <a href="https://neetcode.io/roadmap" target="_blank" rel="noreferrer"><span class="resource-number">01</span><div><strong>NeetCode Roadmap</strong><p>Algoritmos y patrones de entrevista</p></div><span>↗</span></a>
-            <a href="https://github.com/donnemartin/system-design-primer" target="_blank" rel="noreferrer"><span class="resource-number">02</span><div><strong>System Design Primer</strong><p>Arquitectura distribuida, caché y escalabilidad</p></div><span>↗</span></a>
-            <a href="https://use-the-index-luke.com/" target="_blank" rel="noreferrer"><span class="resource-number">03</span><div><strong>Use The Index, Luke!</strong><p>Índices y rendimiento SQL</p></div><span>↗</span></a>
-            <a href="https://github.com/pgvector/pgvector" target="_blank" rel="noreferrer"><span class="resource-number">04</span><div><strong>pgvector</strong><p>Búsqueda vectorial en PostgreSQL</p></div><span>↗</span></a>
-            <a href="https://www.postgresql.org/docs/current/transaction-iso.html" target="_blank" rel="noreferrer"><span class="resource-number">05</span><div><strong>PostgreSQL Isolation</strong><p>Aislamiento, anomalías y concurrencia</p></div><span>↗</span></a>
-            <a href="https://refactoring.guru/" target="_blank" rel="noreferrer"><span class="resource-number">06</span><div><strong>Refactoring.Guru</strong><p>SOLID, patrones y diseño de código</p></div><span>↗</span></a>
-            <a href="https://hamel.dev/blog/posts/evals/" target="_blank" rel="noreferrer"><span class="resource-number">07</span><div><strong>Your AI Product Needs Evals</strong><p>Evals, análisis de errores y calidad</p></div><span>↗</span></a>
-            <a href="https://modelcontextprotocol.io/" target="_blank" rel="noreferrer"><span class="resource-number">08</span><div><strong>Model Context Protocol</strong><p>Herramientas y contexto para agentes</p></div><span>↗</span></a>
-            <a href="https://opentelemetry.io/docs/" target="_blank" rel="noreferrer"><span class="resource-number">09</span><div><strong>OpenTelemetry</strong><p>Trazas, métricas y logs correlacionados</p></div><span>↗</span></a>
-            <a href="https://pages.cs.wisc.edu/~remzi/OSTEP/" target="_blank" rel="noreferrer"><span class="resource-number">10</span><div><strong>OSTEP</strong><p>Operating Systems: Three Easy Pieces</p></div><span>↗</span></a>
-            <a href="https://owasp.org/www-project-top-ten/" target="_blank" rel="noreferrer"><span class="resource-number">11</span><div><strong>OWASP Top 10</strong><p>Riesgos y auditoría de aplicaciones</p></div><span>↗</span></a>
-            <a href="https://roadmap.sh/devops" target="_blank" rel="noreferrer"><span class="resource-number">12</span><div><strong>DevOps Roadmap</strong><p>Cloud, automatización y despliegues</p></div><span>↗</span></a>
+          <div><span class="eyebrow accent">PARA PROFUNDIZAR</span><h2>Recursos recomendados</h2><p class="resources-intro">Una ruta de lecturas y práctica alineada con cada semana del plan.</p></div>
+          <div class="resource-phase"><span class="eyebrow">FASE 1 · FUNDAMENTOS Y SISTEMAS INTELIGENTES</span>
+            <div class="resource-weeks">
+              <article class="resource-week"><h3>Semana 1 · Complejidad, tablas hash y estructuras lineales</h3><div class="resource-grid">
+                <a href="https://neetcode.io/roadmap" target="_blank" rel="noreferrer"><span class="resource-number">01</span><div><strong>Práctica y patrones · NeetCode Roadmap</strong><p>Arrays &amp; Hashing, Two Pointers, Stack, Sliding Window y Linked List. Implementa un LRU Cache desde cero.</p></div><span>↗</span></a>
+                <a href="https://www.bigocheatsheet.com/" target="_blank" rel="noreferrer"><span class="resource-number">02</span><div><strong>Big-O Cheat Sheet</strong><p>Referencia visual de complejidad temporal y espacial.</p></div><span>↗</span></a>
+                <div class="resource-card"><span class="resource-number">03</span><div><strong>CS:APP</strong><p>Jerarquía de memoria y caché para entender la localidad espacial.</p></div></div>
+              </div></article>
+              <article class="resource-week"><h3>Semana 2 · Árboles, heaps y grafos</h3><div class="resource-grid">
+                <a href="https://neetcode.io/roadmap" target="_blank" rel="noreferrer"><span class="resource-number">04</span><div><strong>NeetCode Roadmap</strong><p>Trees, Tries, Heap / Priority Queue, Graphs y Advanced Graphs: BFS/DFS, Topological Sort, Dijkstra y Union-Find.</p></div><span>↗</span></a>
+                <a href="https://visualgo.net/" target="_blank" rel="noreferrer"><span class="resource-number">05</span><div><strong>VisuAlgo</strong><p>Simulaciones paso a paso de BST, heaps y caminos más cortos.</p></div><span>↗</span></a>
+              </div></article>
+              <article class="resource-week"><h3>Semana 3 · Almacenamiento, índices y B+ Trees</h3><div class="resource-grid">
+                <a href="https://use-the-index-luke.com/" target="_blank" rel="noreferrer"><span class="resource-number">06</span><div><strong>Use The Index, Luke!</strong><p>Índices B-Tree, Index-Only Scans, índices compuestos y full table scans.</p></div><span>↗</span></a>
+                <a href="https://github.com/pgvector/pgvector" target="_blank" rel="noreferrer"><span class="resource-number">07</span><div><strong>pgvector GitHub &amp; Docs</strong><p>Embeddings en PostgreSQL, HNSW, IVFFlat y distancias.</p></div><span>↗</span></a>
+                <div class="resource-card"><span class="resource-number">08</span><div><strong>Designing Data-Intensive Applications</strong><p>Capítulo 3: Storage and Retrieval, LSM-Trees frente a B-Trees.</p></div></div>
+              </div></article>
+              <article class="resource-week"><h3>Semana 4 · Transacciones, concurrencia y ACID</h3><div class="resource-grid">
+                <a href="https://www.postgresql.org/docs/current/mvcc.html" target="_blank" rel="noreferrer"><span class="resource-number">09</span><div><strong>PostgreSQL · Concurrency Control</strong><p>MVCC, niveles de aislamiento, phantom reads y write skew.</p></div><span>↗</span></a>
+                <a href="https://github.com/ept/hermitage" target="_blank" rel="noreferrer"><span class="resource-number">10</span><div><strong>Hermitage</strong><p>Scripts SQL reproducibles para probar aislamiento y condiciones de carrera.</p></div><span>↗</span></a>
+              </div></article>
+              <article class="resource-week"><h3>Semana 5 · Diseño, SOLID y estrategia de pruebas</h3><div class="resource-grid">
+                <a href="https://refactoring.guru/es" target="_blank" rel="noreferrer"><span class="resource-number">11</span><div><strong>Refactoring.Guru</strong><p>SOLID, code smells y patrones Strategy, Factory, Observer y Adapter.</p></div><span>↗</span></a>
+                <a href="https://martinfowler.com/articles/practical-test-pyramid.html" target="_blank" rel="noreferrer"><span class="resource-number">12</span><div><strong>The Practical Test Pyramid</strong><p>Estrategia de pruebas unitarias, integración, contrato y end-to-end.</p></div><span>↗</span></a>
+              </div></article>
+              <article class="resource-week"><h3>Semana 6 · AI Engineering I: Evals y observabilidad de LLMs</h3><div class="resource-grid">
+                <a href="https://hamel.dev/blog/posts/evals/index.html" target="_blank" rel="noreferrer"><span class="resource-number">13</span><div><strong>Your AI Product Needs Evals</strong><p>Análisis de errores, trazas, aserciones deterministas y LLM-as-a-Judge.</p></div><span>↗</span></a>
+                <a href="https://www.promptfoo.dev/docs/intro/" target="_blank" rel="noreferrer"><span class="resource-number">14</span><div><strong>Promptfoo Docs</strong><p>Pruebas y regresión de prompts y modelos en CI/CD.</p></div><span>↗</span></a>
+                <a href="https://langfuse.com/docs" target="_blank" rel="noreferrer"><span class="resource-number">15</span><div><strong>Langfuse Documentation</strong><p>Tracing, latencia, costos por token y datasets de evaluación.</p></div><span>↗</span></a>
+                <div class="resource-card"><span class="resource-number">16</span><div><strong>AI Engineering · Chip Huyen</strong><p>Capítulos 3 y 4 sobre evaluación y selección de modelos.</p></div></div>
+              </div></article>
+              <article class="resource-week"><h3>Semana 7 · AI Engineering II: Agentes, MCP y seguridad</h3><div class="resource-grid">
+                <a href="https://modelcontextprotocol.io/docs/getting-started/intro" target="_blank" rel="noreferrer"><span class="resource-number">17</span><div><strong>Model Context Protocol</strong><p>Tools, Resources, Prompts y transportes stdio, SSE y Streamable HTTP.</p></div><span>↗</span></a>
+                <a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noreferrer"><span class="resource-number">18</span><div><strong>OWASP Top 10 for LLM Applications</strong><p>Prompt injection, output handling, excessive agency y fugas de información.</p></div><span>↗</span></a>
+                <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noreferrer"><span class="resource-number">19</span><div><strong>Building Effective Agents</strong><p>Routing, Orchestrator-Workers y Evaluator-Optimizer.</p></div><span>↗</span></a>
+              </div></article>
+              <article class="resource-week"><h3>Semana 8 · Resiliencia y capstone de System Design con IA</h3><div class="resource-grid">
+                <a href="https://github.com/donnemartin/system-design-primer" target="_blank" rel="noreferrer"><span class="resource-number">20</span><div><strong>System Design Primer</strong><p>Balanceo, caché, sharding, colas y estimaciones.</p></div><span>↗</span></a>
+                <a href="https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/" target="_blank" rel="noreferrer"><span class="resource-number">21</span><div><strong>AWS Builders' Library</strong><p>Timeouts, retries, backoff con jitter, circuit breakers y degradación elegante.</p></div><span>↗</span></a>
+              </div></article>
+            </div>
+          </div>
+          <div class="resource-phase"><span class="eyebrow">FASE 2 · PROFUNDIZACIÓN CS E INFRAESTRUCTURA</span>
+            <div class="resource-weeks">
+              <article class="resource-week"><h3>Semana 9 · Sistemas operativos, concurrencia y runtime</h3><div class="resource-grid">
+                <a href="https://pages.cs.wisc.edu/~remzi/OSTEP/" target="_blank" rel="noreferrer"><span class="resource-number">22</span><div><strong>Operating Systems: Three Easy Pieces</strong><p>Virtualización y concurrencia: scheduling, paginación, locks y semáforos.</p></div><span>↗</span></a>
+                <a href="https://0xax.gitbooks.io/linux-insides/content/" target="_blank" rel="noreferrer"><span class="resource-number">23</span><div><strong>Linux Insides</strong><p>Arranque del kernel, interrupciones, syscalls y memoria.</p></div><span>↗</span></a>
+              </div></article>
+              <article class="resource-week"><h3>Semana 10 · Redes y protocolos modernos</h3><div class="resource-grid">
+                <a href="https://hpbn.co/" target="_blank" rel="noreferrer"><span class="resource-number">24</span><div><strong>High Performance Browser Networking</strong><p>TCP/IP, TLS, HTTP/2, HTTP/3, QUIC y WebSockets.</p></div><span>↗</span></a>
+                <a href="https://grpc.io/docs/" target="_blank" rel="noreferrer"><span class="resource-number">25</span><div><strong>gRPC Official Documentation</strong><p>Protocol Buffers, streaming y elección frente a REST.</p></div><span>↗</span></a>
+              </div></article>
+              <article class="resource-week"><h3>Semana 11 · Rendimiento y operación de sistemas</h3><div class="resource-grid">
+                <a href="https://www.brendangregg.com/linuxperf.html" target="_blank" rel="noreferrer"><span class="resource-number">26</span><div><strong>Brendan Gregg's Linux Performance</strong><p>Método USE, flame graphs y herramientas de diagnóstico.</p></div><span>↗</span></a>
+                <a href="https://sre.google/sre-book/table-of-contents/" target="_blank" rel="noreferrer"><span class="resource-number">27</span><div><strong>Google SRE Book</strong><p>SLIs, SLOs, error budgets y gestión de incidentes.</p></div><span>↗</span></a>
+              </div></article>
+              <article class="resource-week"><h3>Semana 12 · Observabilidad y diagnóstico</h3><div class="resource-grid">
+                <a href="https://opentelemetry.io/docs/" target="_blank" rel="noreferrer"><span class="resource-number">28</span><div><strong>OpenTelemetry Documentation</strong><p>Instrumentación, contexto distribuido y Collector.</p></div><span>↗</span></a>
+                <a href="https://prometheus.io/docs/practices/naming/" target="_blank" rel="noreferrer"><span class="resource-number">29</span><div><strong>Prometheus Best Practices</strong><p>Nombres, tipos de métricas y alertas accionables.</p></div><span>↗</span></a>
+              </div></article>
+              <article class="resource-week"><h3>Semana 13 · Fundamentos de ML y Matemáticas discretas</h3><div class="resource-grid">
+                <div class="resource-card"><span class="resource-number">30</span><div><strong>Álgebra, cálculo y optimización para ML</strong><p>Álgebra lineal, gradientes, regla de la cadena y descenso de gradiente.</p></div></div>
+                <a href="https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/" target="_blank" rel="noreferrer"><span class="resource-number">31</span><div><strong>MIT 6.042J Mathematics for Computer Science</strong><p>Lógica, conjuntos, inducción, demostraciones y grafos.</p></div><span>↗</span></a>
+              </div></article>
+              <article class="resource-week"><h3>Semana 14 · Seguridad aplicada e identidad</h3><div class="resource-grid">
+                <a href="https://top10.owasp.org/2025/" target="_blank" rel="noreferrer"><span class="resource-number">32</span><div><strong>OWASP Top 10: 2025</strong><p>Access control, fallos criptográficos, injection e insecure design.</p></div><span>↗</span></a>
+                <a href="https://oauth.net/2/" target="_blank" rel="noreferrer"><span class="resource-number">33</span><div><strong>OAuth 2.0 &amp; OpenID Connect</strong><p>Authorization Code + PKCE, JWT y mitigación de robo de sesiones.</p></div><span>↗</span></a>
+                <a href="https://owasp.org/www-community/Threat_Modeling" target="_blank" rel="noreferrer"><span class="resource-number">34</span><div><strong>OWASP Threat Modeling</strong><p>Metodología STRIDE para identificar vectores de ataque.</p></div><span>↗</span></a>
+              </div></article>
+              <article class="resource-week"><h3>Semana 15 · Cloud, DevOps y operación avanzada</h3><div class="resource-grid">
+                <a href="https://roadmap.sh/devops" target="_blank" rel="noreferrer"><span class="resource-number">35</span><div><strong>DevOps Roadmap</strong><p>CI/CD, contenedores, redes cloud e infraestructura como código.</p></div><span>↗</span></a>
+                <a href="https://kubernetes.io/docs/home/" target="_blank" rel="noreferrer"><span class="resource-number">36</span><div><strong>Kubernetes Documentation</strong><p>Pods, Deployments, Services, Ingress y configuración.</p></div><span>↗</span></a>
+                <a href="https://developer.hashicorp.com/terraform/tutorials" target="_blank" rel="noreferrer"><span class="resource-number">37</span><div><strong>HashiCorp Terraform Tutorials</strong><p>State file, módulos reutilizables y aprovisionamiento declarativo.</p></div><span>↗</span></a>
+              </div></article>
+            </div>
           </div>
         </section>
         <footer>RUTA CS <span>·</span> Dos fases, una ruta con prioridad.</footer>
