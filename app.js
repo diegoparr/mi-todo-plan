@@ -8,7 +8,7 @@ const weeks = [
     title: "Complejidad, tablas hash y estructuras lineales",
     subtitle: "Algoritmos y estructuras de datos",
     tasks: [
-      t("u1-theory", "Complejidad Big-O y estructuras lineales", "Complejidad Big-O, arreglos vs. listas enlazadas, factor de carga y colisiones.", "TEORÍA", "1.5 h", ["0-0", "0-1"]),
+      t("u1-theory", "Big-O, estructuras lineales y tabla hash", "Big-O; arreglos y listas enlazadas; tabla hash: función de hash, colisiones, encadenamiento, factor de carga y redimensionamiento; pilas y colas.", "TEORÍA", "1.5 h", ["0-0", "0-1"]),
       t("u1-hash", "Tabla hash manual con pytest", "Implementar tabla hash con encadenamiento separado en Python + tests con pytest.", "PRÁCTICA", "2 h", ["0-2"]),
       t("u1-algos", "Arrays & Hashing + SQL + velocidad", "6–8 problemas de Arrays & Hashing / Two Pointers a mano + 15 min/día de SQL básico + 1 test de 10 min estilo CCAT/Wonderlic.", "ALGORITMOS · SQL", "3 h"),
     ],
@@ -18,7 +18,7 @@ const weeks = [
     title: "Árboles, heaps y grafos",
     subtitle: "Algoritmos y estructuras de datos",
     tasks: [
-      t("u2-theory", "BST, heaps y representación de grafos", "BST, balanceo, heaps/colas de prioridad y representación de grafos.", "TEORÍA", "1.5 h", ["1-0", "1-1"]),
+      t("u2-theory", "Estructuras jerárquicas, grafos y patrones", "Repaso de patrones de búsqueda y ventana; árboles, BST, heaps, tries, grafos y recorridos.", "TEORÍA", "2 h", ["1-0", "1-1"]),
       t("u2-practice", "BST, min-heap y recorridos BFS/DFS", "Implementar BST, min-heap y recorridos BFS/DFS sobre un grafo real.", "PRÁCTICA", "2.5 h", ["1-2"]),
       t("u2-algos", "Sliding Window, Stack y Binary Search", "6–8 problemas de Sliding Window, Stack y Binary Search + diseñar un acortador de URLs + check de problema fácil < 20 min.", "ALGORITMOS · SYSTEM DESIGN", "3 h", ["2-0", "2-1", "2-2"]),
     ],
@@ -30,7 +30,7 @@ const weeks = [
     tasks: [
       t("u3-theory", "Páginas de disco, B+ Trees e índices", "Páginas de disco, I/O, B+ Trees y anatomía de índices.", "TEORÍA", "1.5 h", ["4-0", "4-1"]),
       t("u3-lab", "Laboratorio de EXPLAIN ANALYZE y pgvector", "Insertar 500.000 filas en Postgres, comparar Seq Scan vs. Index Scan con EXPLAIN ANALYZE y probar búsqueda vectorial con pgvector.", "LABORATORIO", "3 h", ["4-2"]),
-      t("u3-algos", "Linked List, Trees y SQL avanzado", "6–8 problemas de Linked List y Trees + CTEs y Window Functions en PostgreSQL.", "ALGORITMOS · SQL", "3 h"),
+      t("u3-algos", "Linked List, Trees y SQL avanzado", "6–8 problemas de Linked List y Trees (repaso de estructuras y recorridos ya estudiados) + CTEs y Window Functions en PostgreSQL.", "ALGORITMOS · SQL", "3 h"),
     ],
   },
   {
@@ -151,12 +151,134 @@ const weeks = [
     title: "Cloud, DevOps y operación avanzada",
     subtitle: "Kubernetes, Terraform IaC y recuperación",
     tasks: [
+      t("p15-backups", "Contenedores, IaC y recuperación", "Preparar la base conceptual para empaquetar y operar servicios: imágenes, orquestación, infraestructura declarativa, backups y objetivos de recuperación.", "TEORÍA", "2 h", ["17-2"]),
       t("p15-k8s", "Contenedores y Kubernetes", "Empaquetar una API con Docker y comprender servicios, deployments, health checks y configuración.", "LABORATORIO", "3 h", ["17-0"]),
       t("p15-terraform", "Infraestructura como código", "Definir infraestructura reproducible con Terraform y aplicar configuración segura.", "PRÁCTICA", "2 h", ["17-1"]),
-      t("p15-backups", "Backups y recuperación", "Diseñar RPO/RTO, backups probados, despliegues graduales y recuperación ante desastres.", "TEORÍA", "2 h", ["17-2"]),
     ],
   },
 ];
+
+const theorySyllabi = {
+  "u1-theory": [
+    { title: "1. Coste y crecimiento (Big-O)", description: "Distingue tiempo de espacio; cuenta operaciones y compara O(1), O(n), O(log n) y O(n²).", appliesTo: ["u1-algos"] },
+    { title: "2. Arreglos y listas enlazadas", description: "Compara acceso, búsqueda e inserción; repasa referencias, recorrido y casos límite.", appliesTo: ["u1-algos"] },
+    { title: "3. Tabla hash: función y colisiones", description: "Relaciona claves con buckets y estudia colisiones por encadenamiento y direccionamiento abierto.", appliesTo: ["u1-hash", "u1-algos"] },
+    { title: "4. Factor de carga y redimensionamiento", description: "Calcula ocupación, entiende cuándo se redimensiona y por qué las operaciones son O(1) promedio, no garantizado.", appliesTo: ["u1-hash"] },
+    { title: "5. Patrones de acceso y estructuras auxiliares", description: "Reconoce cuándo usar set/dict, dos punteros, pila o cola y estima el coste de cada elección.", appliesTo: ["u1-algos"] },
+  ],
+  "u2-theory": [
+    { title: "1. Patrones: pila, ventana deslizante y búsqueda binaria", description: "Repasa frontera LIFO, ventana móvil e invariantes de búsqueda; úsalos para explicar el primer bloque de problemas.", appliesTo: ["u2-algos"] },
+    { title: "2. Árboles y recorridos", description: "Define raíz, hojas y altura; contrasta recorridos DFS y BFS.", appliesTo: ["u2-practice", "u4-algos", "u5-algos"] },
+    { title: "3. Árbol binario de búsqueda", description: "Aplica la propiedad de orden, inserta/busca y analiza qué ocurre si el árbol se desbalancea.", appliesTo: ["u2-practice", "u4-algos"] },
+    { title: "4. Heaps, colas de prioridad y tries", description: "Compara sus invariantes y operaciones; distingue heap de BST y organiza prefijos con tries.", appliesTo: ["u2-practice", "u4-algos"] },
+    { title: "5. Grafos: listas y matrices", description: "Modela vértices y aristas; elige representación según densidad y operaciones requeridas.", appliesTo: ["u2-practice", "u5-algos"] },
+    { title: "6. BFS, DFS y caminos mínimos", description: "Traza visitados y frontera; entiende cuándo BFS basta y qué requisito adicional tiene Dijkstra.", appliesTo: ["u2-practice", "u5-algos", "u6-algos"] },
+  ],
+  "u3-theory": [
+    { title: "1. Filas, páginas e I/O", description: "Entiende por qué la base de datos lee bloques de páginas y cómo el acceso aleatorio cuesta más que el secuencial.", appliesTo: ["u3-lab"] },
+    { title: "2. B+ Tree e índices", description: "Sigue una búsqueda desde la raíz hasta la hoja y relaciona altura, ordenamiento y lecturas de páginas.", appliesTo: ["u3-lab"] },
+    { title: "3. Anatomía y selectividad del índice", description: "Conecta columnas, filtros e índices compuestos/parciales; identifica cuándo un índice no ayuda.", appliesTo: ["u3-lab", "u3-algos"] },
+    { title: "4. Planes de consulta", description: "Interpreta Seq Scan, Index Scan e Index-Only Scan y contrasta estimaciones con mediciones.", appliesTo: ["u3-lab"] },
+    { title: "5. Índices vectoriales: propósito y límites", description: "Distingue búsqueda exacta de aproximada y prepara la comparación de latencia y calidad.", appliesTo: ["u3-lab"] },
+    { title: "6. SQL avanzado: CTEs y funciones de ventana", description: "Usa consultas por etapas y cálculos sobre particiones; conecta la estructura de la consulta con su plan de ejecución.", appliesTo: ["u3-algos"] },
+  ],
+  "u4-theory": [
+    { title: "1. Transacciones y ACID", description: "Repasa atomicidad, consistencia, aislamiento y durabilidad como garantías observables.", appliesTo: ["u4-lab"] },
+    { title: "2. WAL y recuperación", description: "Entiende cómo el log permite recuperar cambios confirmados tras una caída.", appliesTo: ["u4-lab"] },
+    { title: "3. MVCC e instantáneas", description: "Relaciona versiones de filas y snapshots con lo que observan dos transacciones concurrentes.", appliesTo: ["u4-lab"] },
+    { title: "4. Aislamiento y anomalías", description: "Compara lecturas no repetibles, write skew y serialización en los niveles de PostgreSQL.", appliesTo: ["u4-lab"] },
+    { title: "5. Conflictos y deadlocks", description: "Identifica esperas circulares y errores de serialización; decide qué operación se puede reintentar.", appliesTo: ["u4-lab"] },
+  ],
+  "u5-theory": [
+    { title: "1. Límites y dependencias entre módulos", description: "Dibuja quién depende de quién y evita que las reglas centrales conozcan detalles externos.", appliesTo: ["u5-practice"] },
+    { title: "2. SOLID aplicado", description: "Usa LSP, ISP y DIP para detectar sustituciones inválidas e interfaces/dependencias demasiado acopladas.", appliesTo: ["u5-practice"] },
+    { title: "3. Strategy, Factory y Adapter", description: "Reconoce el problema que resuelve cada patrón y evita aplicarlo sin una necesidad concreta.", appliesTo: ["u5-practice"] },
+    { title: "4. Pruebas y test doubles", description: "Distingue dummy, stub, fake y mock; elige la menor sustitución necesaria para aislar una unidad.", appliesTo: ["u5-practice"] },
+    { title: "5. Decisión y verificación", description: "Formula alternativas en un ADR y comprueba el refactor con pruebas unitarias y casos límite.", appliesTo: ["u5-practice"] },
+  ],
+  "u6-theory": [
+    { title: "1. Definir calidad y casos de evaluación", description: "Convierte requisitos del pipeline en criterios medibles y un conjunto representativo de casos.", appliesTo: ["u6-lab"] },
+    { title: "2. Evaluaciones deterministas", description: "Valida esquema, campos obligatorios y reglas exactas con aserciones de código antes de usar un juez.", appliesTo: ["u6-lab"] },
+    { title: "3. Análisis de errores", description: "Agrupa fallos por causa y usa los resultados para mejorar datos, instrucciones o recuperación.", appliesTo: ["u6-lab"] },
+    { title: "4. LLM como juez", description: "Diseña una rúbrica, compara el juez con etiquetas humanas y revisa desacuerdos.", appliesTo: ["u6-lab"] },
+    { title: "5. Trazas, latencia, costo y CI", description: "Registra métricas por ejecución y ejecuta el conjunto como una barrera de regresión.", appliesTo: ["u6-lab"] },
+  ],
+  "u7-theory": [
+    { title: "1. Agentes, herramientas y límites de confianza", description: "Distingue instrucciones del agente de datos devueltos por herramientas y define qué acciones puede tomar.", appliesTo: ["u7-lab"] },
+    { title: "2. MCP: cliente, servidor y capacidades", description: "Ubica tools, resources y prompts; entiende el intercambio de capacidades antes de implementar.", appliesTo: ["u7-lab"] },
+    { title: "3. Permisos mínimos y herramienta de solo lectura", description: "Reduce alcance, credenciales y efectos secundarios; delimita entradas y salidas de la herramienta.", appliesTo: ["u7-lab"] },
+    { title: "4. Prompt injection indirecta", description: "Trata contenido externo como datos no confiables y define una prueba para instrucciones maliciosas incrustadas.", appliesTo: ["u7-lab"] },
+    { title: "5. Evaluar selección y uso seguro", description: "Mide si el agente elige la herramienta correcta y si respeta los límites ante contenido adversario.", appliesTo: ["u7-lab"] },
+  ],
+  "u8-theory": [
+    { title: "1. Fallos, timeout y reintentos", description: "Separa timeout de error definitivo; aplica backoff exponencial con jitter y evita reintentar sin límite.", appliesTo: ["u8-capstone"] },
+    { title: "2. Idempotencia", description: "Usa una clave para que un POST repetido no duplique efectos cuando hay reintentos o respuestas perdidas.", appliesTo: ["u8-capstone"] },
+    { title: "3. Rate limiting y token bucket", description: "Modela capacidad y recarga para controlar tráfico y proteger dependencias.", appliesTo: ["u8-capstone"] },
+    { title: "4. Circuit breaker y degradación", description: "Comprende estados, umbrales y recuperación; define qué respuesta ofrecer cuando falla el proveedor.", appliesTo: ["u8-capstone"] },
+    { title: "5. CAP y decisiones distribuidas", description: "Relaciona particiones de red con disponibilidad/consistencia y explicita el trade-off del diseño.", appliesTo: ["u8-capstone"] },
+  ],
+  "p9-theory": [
+    { title: "1. Procesos, hilos y espacio de memoria", description: "Contrasta aislamiento de procesos con memoria compartida y ubica el coste del cambio de contexto.", appliesTo: ["p9-lab"] },
+    { title: "2. Secciones críticas y condiciones de carrera", description: "Identifica interleavings que producen resultados incorrectos al compartir estado.", appliesTo: ["p9-lab"] },
+    { title: "3. Mutex, semáforos y canales", description: "Compara exclusión mutua, conteo de recursos y comunicación por mensajes.", appliesTo: ["p9-lab"] },
+    { title: "4. Deadlock y contención", description: "Reconoce espera circular y contention; relaciona orden de locks con prevención.", appliesTo: ["p9-lab"] },
+  ],
+  "p9-memory": [
+    { title: "1. Memoria virtual y page faults", description: "Relaciona direcciones virtuales, páginas, fallos y swap con presión de memoria.", appliesTo: ["p9-lab"] },
+    { title: "2. Stack, heap y recolección", description: "Ubica asignaciones, referencias retenidas, fragmentación y el trabajo del garbage collector.", appliesTo: ["p9-lab"] },
+    { title: "3. Recursos del proceso", description: "Identifica fugas de file descriptors y recursos que no son memoria administrada.", appliesTo: ["p9-lab"] },
+    { title: "4. Pool de workers y límites", description: "Conecta recursos disponibles, tamaño de pool y contención con la carga concurrente.", appliesTo: ["p9-lab"] },
+  ],
+  "p10-tcpip": [
+    { title: "1. Encapsulación y direccionamiento", description: "Sigue una petición por capas TCP/IP, IP y enrutamiento hasta el host destino.", appliesTo: ["p10-lab"] },
+    { title: "2. DNS, TCP y UDP", description: "Compara resolución de nombres, handshake y garantías de transporte.", appliesTo: ["p10-lab"] },
+    { title: "3. Congestión y backpressure", description: "Entiende cómo pérdida, capacidad y presión aguas arriba afectan throughput y latencia.", appliesTo: ["p10-lab"] },
+    { title: "4. Latencia, pérdida y jitter", description: "Distingue estas señales y predice cómo cambian una conexión bajo red degradada.", appliesTo: ["p10-lab"] },
+  ],
+  "p10-http": [
+    { title: "1. HTTP sobre TCP", description: "Repasa petición/respuesta, conexiones y límites de HTTP/1.1 como punto de partida.", appliesTo: ["p10-lab"] },
+    { title: "2. HTTP/2 y multiplexación", description: "Entiende streams, frames y el bloqueo que puede aparecer a nivel de transporte.", appliesTo: ["p10-lab"] },
+    { title: "3. HTTP/3 y QUIC", description: "Relaciona QUIC/UDP con establecimiento de conexión y menor bloqueo entre streams.", appliesTo: ["p10-lab"] },
+    { title: "4. gRPC y WebSockets", description: "Compara RPC tipado, streaming y comunicación bidireccional persistente con HTTP tradicional.", appliesTo: ["p10-lab"] },
+  ],
+  "p11-heap": [
+    { title: "1. Síntomas y método de diagnóstico", description: "Parte de una señal observable y plantea hipótesis antes de perfilar.", appliesTo: ["p11-profiling", "p11-incident"] },
+    { title: "2. Heap dumps y retención", description: "Busca objetos retenidos, crecimiento y rutas de referencias que expliquen una fuga.", appliesTo: ["p11-profiling", "p11-incident"] },
+    { title: "3. CPU, flame graphs y llamadas", description: "Lee amplitud y profundidad del perfil para localizar funciones costosas.", appliesTo: ["p11-profiling", "p11-incident"] },
+    { title: "4. File descriptors y límites del sistema", description: "Relaciona agotamiento de recursos, bloqueos y límites de Linux con fallos del servicio.", appliesTo: ["p11-profiling", "p11-incident"] },
+  ],
+  "p12-runbooks": [
+    { title: "1. Señales, métricas y logs", description: "Distingue métricas de salud, eventos y contexto necesario para responder a una alerta.", appliesTo: ["p12-tracing", "p12-lab"] },
+    { title: "2. SLIs, umbrales y alertas accionables", description: "Define qué degradación importa, cuándo alertar y cómo evitar ruido.", appliesTo: ["p12-tracing", "p12-lab"] },
+    { title: "3. Correlación de trazas y perfiles", description: "Conecta una petición con spans y métricas para seguir una regresión de extremo a extremo.", appliesTo: ["p12-tracing", "p12-lab"] },
+    { title: "4. Runbook y verificación", description: "Escribe pasos reproducibles, mitigación y comprobación de recuperación.", appliesTo: ["p12-lab"] },
+  ],
+  "p13-ml-regression": [
+    { title: "1. Datos, características y objetivo", description: "Separa variables de entrada y etiqueta; distingue predicción numérica de categórica.", appliesTo: ["p13-ml-eval"] },
+    { title: "2. Regresión y clasificación", description: "Compara salidas y pérdidas para los dos tipos de problema.", appliesTo: ["p13-ml-eval"] },
+    { title: "3. Descenso de gradiente", description: "Interpreta gradiente, tasa de aprendizaje y convergencia como proceso de optimización.", appliesTo: ["p13-ml-eval"] },
+    { title: "4. Evaluación y generalización", description: "Distingue entrenamiento y evaluación; identifica sobreajuste y prepara métricas adecuadas.", appliesTo: ["p13-ml-eval"] },
+  ],
+  "p13-math-logic": [
+    { title: "1. Proposiciones y conectores", description: "Traduce condiciones a lógica proposicional y evalúa equivalencias.", appliesTo: ["p13-math-induction", "p13-math-proofs"] },
+    { title: "2. Cuantificadores y conjuntos", description: "Interpreta para todo/existe, pertenencia, inclusión y operaciones entre conjuntos.", appliesTo: ["p13-math-induction", "p13-math-proofs"] },
+    { title: "3. Funciones y relaciones", description: "Distingue inyección/sobreyectividad y propiedades de equivalencia y orden.", appliesTo: ["p13-math-proofs"] },
+    { title: "4. Notación para argumentos", description: "Practica hipótesis, conclusión y contraejemplo como preparación para justificar algoritmos.", appliesTo: ["p13-math-induction", "p13-math-proofs"] },
+  ],
+  "p14-crypto": [
+    { title: "1. Hashes criptográficos", description: "Distingue hash de cifrado y reconoce integridad, preimagen y colisiones como propiedades diferentes.", appliesTo: ["p14-oauth", "p14-threat"] },
+    { title: "2. Cifrado simétrico y asimétrico", description: "Identifica qué protege cada mecanismo y cómo se usan claves públicas/privadas.", appliesTo: ["p14-oauth"] },
+    { title: "3. Firmas, certificados y TLS", description: "Relaciona identidad del servidor, certificados, negociación y canal cifrado.", appliesTo: ["p14-oauth", "p14-threat"] },
+    { title: "4. Errores comunes y secretos", description: "Evita algoritmos caseros, exposición de claves y almacenamiento inseguro de tokens.", appliesTo: ["p14-oauth", "p14-threat"] },
+  ],
+  "p15-backups": [
+    { title: "1. Imágenes, contenedores y configuración", description: "Distingue imagen y contenedor; identifica configuración y secretos que deben inyectarse al ejecutar.", appliesTo: ["p15-k8s"] },
+    { title: "2. Orquestación y salud", description: "Comprende deployments, servicios, réplicas y health checks antes de empaquetar la API.", appliesTo: ["p15-k8s"] },
+    { title: "3. Infraestructura declarativa", description: "Relaciona estado deseado, state, cambios y drift en una práctica de IaC.", appliesTo: ["p15-terraform"] },
+    { title: "4. Backups, RPO y RTO", description: "Define cuánto dato se puede perder y cuánto puede tardar la recuperación; un backup cuenta solo si se restaura.", appliesTo: ["p15-terraform"] },
+    { title: "5. Despliegue y recuperación", description: "Conecta cambios graduales, rollback y restauración probada con continuidad del servicio.", appliesTo: ["p15-k8s", "p15-terraform"] },
+  ],
+};
 
 const phaseInfo = {
   all: {
@@ -191,6 +313,7 @@ let openWeeks = new Set();
 let activityHistory = JSON.parse(localStorage.getItem(activityKey) || "[]");
 
 const allTasks = weeks.flatMap((week, wi) => week.tasks.map((task, ti) => ({ ...task, week, wi, ti })));
+const taskById = new Map(allTasks.map(task => [task.id, task]));
 const isDone = id => Boolean(state[id]);
 const save = () => localStorage.setItem(storageKey, JSON.stringify(state));
 const saveActivity = () => localStorage.setItem(activityKey, JSON.stringify([...new Set(activityHistory)].sort()));
@@ -272,7 +395,14 @@ function renderWeekCard(week, wi, currentWeek) {
       <div><div class="week-track"><i style="width:${done / week.tasks.length * 100}%"></i></div><div class="week-percent">${done}/${week.tasks.length} HECHAS</div></div>
       <span class="chevron">⌄</span>
     </div>
-    <div class="tasks">${visibleTasks.map(task => `<label class="task ${isDone(task.id) ? "done" : ""}"><input type="checkbox" data-task="${task.id}" ${isDone(task.id) ? "checked" : ""}/><span class="task-body"><span class="task-title">${task.title}</span><span class="task-desc">${task.description}</span></span><span class="task-tag">${task.type} · ${task.time}</span></label>`).join("")}</div>
+    <div class="tasks">${visibleTasks.map(task => {
+      const syllabus = theorySyllabi[task.id];
+      const outline = syllabus ? `<details class="topic-details"><summary>Ver temario en orden <span>${syllabus.length} temas</span></summary><ol>${syllabus.map(lesson => {
+        const relatedTasks = lesson.appliesTo.map(id => taskById.get(id)).filter(Boolean);
+        return `<li><strong>${lesson.title}</strong><p>${lesson.description}</p><small>Se aplica en: ${relatedTasks.map(related => `Semana ${related.wi + 1} · ${related.title}`).join(" · ")}</small></li>`;
+      }).join("")}</ol></details>` : "";
+      return `<div class="task ${isDone(task.id) ? "done" : ""}"><input type="checkbox" aria-label="Marcar ${task.title} como completada" data-task="${task.id}" ${isDone(task.id) ? "checked" : ""}/><span class="task-body"><span class="task-title">${task.title}</span><span class="task-desc">${task.description}</span>${outline}</span><span class="task-tag">${task.type} · ${task.time}</span></div>`;
+    }).join("")}</div>
   </article>`;
 }
 
